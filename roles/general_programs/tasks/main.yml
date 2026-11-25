@@ -197,6 +197,14 @@
     state: latest
   become: true
 
+- name: Installing MailSpring
+  kewlfft.aur.aur:
+    use: yay
+    name: mailspring
+    state: latest
+  become: True
+  become_user: aur_builder
+
 - name: Installing Spotify
   kewlfft.aur.aur:
     use: yay
