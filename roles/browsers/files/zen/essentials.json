@@ -6,7 +6,7 @@
     "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 12,
+    "index": 1,
     "requestedIndex": 0,
     "entries": [{"url": "https://web.whatsapp.com/", "title": "WhatsApp"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://web.whatsapp.com/", "title": "WhatsApp"}}
@@ -18,7 +18,8 @@
     "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
+    "index": 1,
+    "requestedIndex": 0,
     "entries": [{"url": "https://github.com/", "title": "GitHub"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://github.com/", "title": "GitHub"}}
   },
@@ -29,7 +30,7 @@
     "zenWorkspace": null,
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
+    "index": 1,
     "requestedIndex": 0,
     "entries": [{"url": "https://chatgpt.com/", "title": "ChatGPT"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://chatgpt.com/", "title": "ChatGPT"}}
@@ -41,20 +42,22 @@
     "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
+    "index": 1,
+    "requestedIndex": 0,
     "entries": [{"url": "https://keep.google.com/u/0/", "title": "Google Keep"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://keep.google.com/u/0/", "title": "Google Keep"}}
   },
   {
-    "zenSyncId": "1772234789705-61",
+    "zenSyncId": "1795631183166-a2975c37-82e2-4eaa-b5d2-98a91c4f226b",
     "pinned": true,
     "zenEssential": true,
-    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "zenWorkspace": null,
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
-    "entries": [{"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar"}],
-    "_zenPinnedInitialState": {"entry": {"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar"}}
+    "index": 1,
+    "requestedIndex": 0,
+    "entries": [{"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar - November 2026"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar - November 2026"}}
   },
   {
     "zenSyncId": "1772234789619-82",
@@ -63,7 +66,8 @@
     "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
+    "index": 1,
+    "requestedIndex": 0,
     "entries": [{"url": "https://translate.google.pt/?sl=pt&tl=en&op=translate", "title": "Google Translate"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://translate.google.pt/?sl=pt&tl=en&op=translate", "title": "Google Translate"}}
   },
@@ -74,20 +78,21 @@
     "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 14,
+    "index": 1,
     "requestedIndex": 0,
     "entries": [{"url": "https://moodle2627.up.pt/my/", "title": "moodle2627"}],
     "_zenPinnedInitialState": {"entry": {"url": "https://moodle2627.up.pt/my/", "title": "moodle2627"}}
   },
   {
-    "zenSyncId": "1772234790209-48",
+    "zenSyncId": "1795631811148-2810939a-8ba9-4c25-9c1c-0545866c73f4",
     "pinned": true,
     "zenEssential": true,
-    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "zenWorkspace": null,
     "userContextId": 0,
     "zenDefaultUserContextId": "true",
-    "index": 11,
-    "entries": [{"url": "https://github.com/users/Darguima/projects/5/views/3", "title": "Board Uni"}],
-    "_zenPinnedInitialState": {"entry": {"url": "https://github.com/users/Darguima/projects/5/views/3", "title": "Board Uni"}}
+    "index": 1,
+    "requestedIndex": 0,
+    "entries": [{"url": "https://app.todoist.com/app/inbox", "title": "Inbox – Todoist"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://app.todoist.com/app/inbox", "title": "Inbox – Todoist"}}
   }
 ]
