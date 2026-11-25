@@ -1,0 +1,83 @@
+[
+  {
+    "uuid": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "name": "Default",
+    "theme": {
+      "type": "gradient",
+      "gradientColors": [],
+      "opacity": 0.5,
+      "texture": 0
+    },
+    "containerTabId": 0,
+    "hasCollapsedPinnedTabs": false
+  },
+  {
+    "uuid": "{bffd024c-f6cd-42a8-b447-92a4e0d87535}",
+    "icon": "🎒",
+    "name": "Uni",
+    "theme": {
+      "type": "gradient",
+      "gradientColors": [
+        {
+          "c": [138, 135, 117],
+          "isCustom": false,
+          "algorithm": "floating",
+          "isPrimary": true,
+          "lightness": "50",
+          "position": {"x": 294, "y": 316},
+          "type": "explicit-lightness"
+        }
+      ],
+      "opacity": 0.25,
+      "texture": 0.5
+    },
+    "containerTabId": 0,
+    "hasCollapsedPinnedTabs": false
+  },
+  {
+    "uuid": "{37a9ae79-c54b-4d90-be5c-d262c5f3619d}",
+    "icon": "📑",
+    "name": "Tese",
+    "theme": {
+      "type": "gradient",
+      "gradientColors": [
+        {
+          "c": [239, 138, 118],
+          "isCustom": false,
+          "algorithm": "floating",
+          "isPrimary": true,
+          "lightness": "70",
+          "position": {"x": 220, "y": 187},
+          "type": "explicit-lightness"
+        }
+      ],
+      "opacity": 0.322,
+      "texture": 0
+    },
+    "containerTabId": 0,
+    "hasCollapsedPinnedTabs": false
+  },
+  {
+    "uuid": "{2e5dbe7d-102b-4ffd-bbc6-65447a1bbbff}",
+    "icon": "👷‍♂️",
+    "name": "JaC",
+    "theme": {
+      "type": "gradient",
+      "gradientColors": [
+        {
+          "c": [70, 236, 168],
+          "isCustom": false,
+          "algorithm": "floating",
+          "isPrimary": true,
+          "lightness": "60",
+          "position": {"x": 147, "y": 195},
+          "type": "explicit-lightness"
+        }
+      ],
+      "opacity": 0.342,
+      "texture": 0
+    },
+    "containerTabId": 0,
+    "hasCollapsedPinnedTabs": false
+  }
+]

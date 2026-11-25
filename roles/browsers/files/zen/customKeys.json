@@ -1,0 +1,34 @@
+{
+  "key_search2": {},
+  "key_openDownloads": {
+    "modifiers": "accel",
+    "key": "J"
+  },
+  "key_inspector": {},
+  "zen-compact-mode-toggle": {
+    "modifiers": "accel,alt",
+    "key": "S"
+  },
+  "zen-compact-mode-show-sidebar": {},
+  "zen-toggle-pin-tab": {},
+  "zen-new-empty-split-view": {
+    "modifiers": "accel",
+    "key": "\\"
+  },
+  "zen-split-view-unsplit": {
+    "modifiers": "accel",
+    "keycode": "VK_ESCAPE"
+  },
+  "zen-split-view-grid": {
+    "modifiers": "accel,shift",
+    "key": "|"
+  },
+  "zen-split-view-vertical": {
+    "modifiers": "accel,alt,shift",
+    "key": "|"
+  },
+  "zen-split-view-horizontal": {
+    "modifiers": "accel,alt",
+    "key": "\\"
+  }
+}

@@ -1,0 +1,25 @@
+- name: Installing python-lz4
+  pacman:
+    name: python-lz4
+    state: latest
+  become: true
+
+- name: Installing Zen Browser
+  kewlfft.aur.aur:
+    use: yay
+    name: zen-browser-bin
+    state: latest
+  become: true
+  become_user: aur_builder
+
+- name: Configuring Zen Browser
+  ansible.builtin.command: python3 "{{ role_path }}/files/zen/configure.py" "{{ linux_user_home }}"
+  environment:
+    HOME: "{{ linux_user_home }}"
+  register: zen_configuration
+  changed_when: (zen_configuration.stdout | from_json).changed | default(false)
+  failed_when: false
+
+- name: Reporting Zen Browser configuration
+  debug:
+    msg: "{{ (zen_configuration.stdout | from_json).message }}"

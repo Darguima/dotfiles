@@ -1,0 +1,93 @@
+[
+  {
+    "zenSyncId": "1772293312456-94",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 12,
+    "requestedIndex": 0,
+    "entries": [{"url": "https://web.whatsapp.com/", "title": "WhatsApp"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://web.whatsapp.com/", "title": "WhatsApp"}}
+  },
+  {
+    "zenSyncId": "1772234789544-54",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "entries": [{"url": "https://github.com/", "title": "GitHub"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://github.com/", "title": "GitHub"}}
+  },
+  {
+    "zenSyncId": "1793201871714-539aaf1e-0030-4ded-9bc7-4b058b0817c8",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": null,
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "requestedIndex": 0,
+    "entries": [{"url": "https://chatgpt.com/", "title": "ChatGPT"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://chatgpt.com/", "title": "ChatGPT"}}
+  },
+  {
+    "zenSyncId": "1789551863018-26",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "entries": [{"url": "https://keep.google.com/u/0/", "title": "Google Keep"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://keep.google.com/u/0/", "title": "Google Keep"}}
+  },
+  {
+    "zenSyncId": "1772234789705-61",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "entries": [{"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://calendar.google.com/calendar/u/0/r?pli=1", "title": "Google Calendar"}}
+  },
+  {
+    "zenSyncId": "1772234789619-82",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "entries": [{"url": "https://translate.google.pt/?sl=pt&tl=en&op=translate", "title": "Google Translate"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://translate.google.pt/?sl=pt&tl=en&op=translate", "title": "Google Translate"}}
+  },
+  {
+    "zenSyncId": "1779901974937-50",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 14,
+    "requestedIndex": 0,
+    "entries": [{"url": "https://moodle2627.up.pt/my/", "title": "moodle2627"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://moodle2627.up.pt/my/", "title": "moodle2627"}}
+  },
+  {
+    "zenSyncId": "1772234790209-48",
+    "pinned": true,
+    "zenEssential": true,
+    "zenWorkspace": "{36a2445e-f7e7-4989-a753-8a45a03711b5}",
+    "userContextId": 0,
+    "zenDefaultUserContextId": "true",
+    "index": 11,
+    "entries": [{"url": "https://github.com/users/Darguima/projects/5/views/3", "title": "Board Uni"}],
+    "_zenPinnedInitialState": {"entry": {"url": "https://github.com/users/Darguima/projects/5/views/3", "title": "Board Uni"}}
+  }
+]
