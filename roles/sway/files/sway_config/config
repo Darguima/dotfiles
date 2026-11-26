@@ -41,3 +41,5 @@ exec slack -u
 exec swaync
 
 exec wl-paste -t text --watch clipman store --max-items=50
+
+exec_always chatgpt --ozone-platform=wayland --disable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan

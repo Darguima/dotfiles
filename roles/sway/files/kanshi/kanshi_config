@@ -1,12 +1,32 @@
-output 'Chimei Innolux Corporation 0x14D4 Unknown' alias $laptop_monitor
+output 'Chimei Innolux Corporation 0x14D4 Unknown' alias $laptop_monitor {
+  mode 1920x1080
+  scale 1.2
+}
 
-output 'Lenovo Group Limited D27q-30 URHKV2PP' alias $desktop_monitor_1
-output 'LG Electronics M2262D 0x01010101' alias $desktop_monitor_2
+output 'Lenovo Group Limited D27q-30 URHKV2PP' alias $desktop_monitor_1 {
+  mode 2560x1440
+  scale 1.2
+}
+
+output 'LG Electronics M2262D 0x01010101' alias $desktop_monitor_2 {
+  mode 1920x1080
+  scale 1.0
+}
+
 
 profile only_laptop {
-  output $laptop_monitor {
-    position 0,0
-  }
+  output $laptop_monitor position 0,0
+}
+
+profile laptop_with_lenovo_desktop_monitor {
+  output $desktop_monitor_1 position 0,0
+  output $laptop_monitor position 0,1200
+
+  exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-1 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
+  exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-2 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
+  exec swaymsg workspace 1 && swaymsg move workspace to output DP-1 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
+  exec swaymsg workspace 1 && swaymsg move workspace to output DP-2 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
+  exec swaymsg workspace 1 && swaymsg move workspace to output DP-3 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
 }
 
 profile laptop_with_external_monitor {
@@ -15,9 +35,7 @@ profile laptop_with_external_monitor {
     mode 1920x1080
   }
 
-  output $laptop_monitor {
-    position 0,1080
-  }
+  output $laptop_monitor position 0,1080
 
   exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-1 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
   exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-2 && swaymsg workspace 10 && swaymsg move workspace to output eDP-1 && swaymsg workspace 1
@@ -27,13 +45,8 @@ profile laptop_with_external_monitor {
 }
 
 profile normal_desktop {
-  output $desktop_monitor_2 {
-    position 0,0
-  }
-  
-  output $desktop_monitor_1 {
-    position 1920,0
-  }
+  output $desktop_monitor_2 position 0,0
+  output $desktop_monitor_1 position 1920,0
    
   exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-1 && swaymsg workspace 10 && swaymsg move workspace to output DVI-D-1 && swaymsg workspace 1
   exec swaymsg workspace 1 && swaymsg move workspace to output HDMI-A-2 && swaymsg workspace 10 && swaymsg move workspace to output DVI-D-1 && swaymsg workspace 1
