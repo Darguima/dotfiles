@@ -197,6 +197,14 @@
     state: latest
   become: true
 
+- name: Installing Zotero
+  kewlfft.aur.aur:
+    use: yay
+    name: zotero-bin
+    state: latest
+  become: True
+  become_user: aur_builder
+
 - name: Installing MailSpring
   kewlfft.aur.aur:
     use: yay
