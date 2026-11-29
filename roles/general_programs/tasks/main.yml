@@ -205,6 +205,14 @@
   become: True
   become_user: aur_builder
 
+- name: Installing Penguin Mail
+  kewlfft.aur.aur:
+    use: yay
+    name: penguin-mail-bin
+    state: latest
+  become: True
+  become_user: aur_builder
+
 - name: Installing Spotify
   kewlfft.aur.aur:
     use: yay

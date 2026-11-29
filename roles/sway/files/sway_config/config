@@ -35,8 +35,10 @@ exec_always systemctl restart kanshi.service --user
 
 exec nm-applet
 exec kdeconnect-indicator
-exec sleep 3 && syncthingtray --wait
+exec syncthingtray --wait
 exec slack -u
+exec mailspring --background
+exec penguin-mail --background
 
 exec swaync
 
