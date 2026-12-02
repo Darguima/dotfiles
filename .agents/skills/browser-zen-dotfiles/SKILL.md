@@ -1,5 +1,5 @@
 ---
-name: zen-dotfiles
+name: browser-zen-dotfiles
 description: >-
   Captures Zen Browser configuration changes into this project's dotfiles.
   Use when the user changes Zen shortcuts, workspaces or Essentials, requests
