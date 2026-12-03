@@ -58,6 +58,30 @@
     "hasCollapsedPinnedTabs": false
   },
   {
+    "uuid": "{62944abc-6659-48e6-b450-1b75463fcdd5}",
+    "icon": "👥",
+    "name": "NI",
+    "theme": {
+      "type": "gradient",
+      "gradientColors": [
+        {
+          "c": [242, 94, 107],
+          "isCustom": false,
+          "algorithm": "floating",
+          "isPrimary": true,
+          "lightness": "95",
+          "position": {"x": 244, "y": 165},
+          "type": "explicit-lightness"
+        }
+      ],
+      "opacity": 0.5,
+      "texture": 0,
+      "textureType": "grain"
+    },
+    "containerTabId": 0,
+    "hasCollapsedPinnedTabs": false
+  },
+  {
     "uuid": "{2e5dbe7d-102b-4ffd-bbc6-65447a1bbbff}",
     "icon": "👷‍♂️",
     "name": "JaC",
