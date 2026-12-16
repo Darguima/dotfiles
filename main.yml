@@ -29,13 +29,6 @@
   tags:
     - zsh
 
-- name: Wake on LAN
-  hosts: all
-  roles:
-    - wake_on_lan
-  tags:
-    - wake_on_lan
-
 - name: SSH
   hosts: all
   roles:
@@ -211,13 +204,6 @@
     - embedded_systems
   tags:
     - embedded_systems
-
-- name: DroidCam
-  hosts: all
-  roles:
-    - droidcam
-  tags:
-    - droidcam
 
 - name: Gimp
   hosts: all

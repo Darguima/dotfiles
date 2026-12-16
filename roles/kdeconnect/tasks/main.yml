@@ -32,7 +32,7 @@
 - name: Resolving KDE Connect peer IPv4 addresses
   command: "getent ahostsv4 {{ item }}"
   register: kdeconnect_peer_resolution
-  loop: "{{ ['archLaptop', 'archDesktop', 'moto-g34-vrum-vrum'] | reject('equalto', ansible_facts['hostname']) | list }}"
+  loop: "{{ ['moto-g34-vrum-vrum'] | reject('equalto', ansible_facts['hostname']) | list }}"
   changed_when: false
   failed_when: false
 

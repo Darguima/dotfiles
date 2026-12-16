@@ -6,6 +6,31 @@
     state: latest
   become: true
 
+- name: Creating the `aur_builder` user
+  user:
+    name: aur_builder
+    create_home: yes
+    group: wheel
+  become: True
+
+- name: Allowing the `aur_builder` user to run `sudo pacman` without a password
+  lineinfile:
+    path: /etc/sudoers.d/11-install-aur_builder
+    line: 'aur_builder ALL=(ALL) NOPASSWD: /usr/bin/makepkg'
+    create: yes
+    mode: 0644
+    validate: 'visudo -cf %s'
+  become: True
+
+- name: Allowing the `aur_builder` user to run `sudo pacman` without a password
+  lineinfile:
+    path: /etc/sudoers.d/11-install-aur_builder
+    line: 'aur_builder ALL=(ALL) NOPASSWD: /usr/bin/pacman'
+    create: yes
+    mode: 0644
+    validate: 'visudo -cf %s'
+  become: True
+
 - name: Checking if `yay` is already installed
   ansible.builtin.command: "which yay"
   register: is_yay_installed
@@ -18,6 +43,9 @@
     repo: https://aur.archlinux.org/yay.git
     dest: "/tmp/yay"
   when: is_yay_installed.rc != 0
+  become: True
+  become_user: aur_builder
+
 
 - name: Building and installing yay package
   register: command_output
@@ -26,23 +54,9 @@
     chdir: "/tmp/yay"
     cmd: "makepkg -si --noconfirm --needed"
   when: is_yay_installed.rc != 0
+  become: True
+  become_user: aur_builder
  
-- name: Creating the `aur_builder` user
-  user:
-    name: aur_builder
-    create_home: yes
-    group: wheel
-  become: True
-
-- name: Allowing the `aur_builder` user to run `sudo pacman` without a password
-  lineinfile:
-    path: /etc/sudoers.d/11-install-aur_builder
-    line: 'aur_builder ALL=(ALL) NOPASSWD: /usr/bin/pacman'
-    create: yes
-    mode: 0644
-    validate: 'visudo -cf %s'
-  become: True
-
 - name: Update yay cache and all packages, including devel
   kewlfft.aur.aur:
     upgrade: yes

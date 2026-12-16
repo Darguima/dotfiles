@@ -15,22 +15,5 @@ set $laptop_monitor 'Chimei Innolux Corporation 0x14D4 Unknown'
 set $desktop_monitor_1 'Lenovo Group Limited D27q-30 URHKV2PP'
 set $desktop_monitor_2 'LG Electronics M2262D 0x01010101'
 
-#Laptop
-output $laptop_monitor {
-  res 1920x1080
-  scale 1.2
-}
-
-# Desktop
-output $desktop_monitor_2  {
-  res 1920x1080@59.934Hz
-  # transform 180
-}
-
-output $desktop_monitor_1   {
-  res 2560x1440@60Hz
-  scale 1.2
-}
-
 # The outputs configuration is handled by kanshi.service after the login
 

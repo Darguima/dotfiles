@@ -1,5 +1,0 @@
-[Match]
-Name=enp5s0
-
-[WakeOnLan]
-WOL=magic

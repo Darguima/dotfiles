@@ -24,6 +24,7 @@
     enabled: yes
     daemon_reload: yes
   become: true
+  ignore_errors: true
 
 - name: Copying tailscale-systray service file
   copy:

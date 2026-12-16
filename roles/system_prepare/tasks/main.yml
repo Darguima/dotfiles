@@ -17,14 +17,3 @@
     path: "{{ linux_user_home }}/.config"
     state: directory
     mode: '0755'
-
-- name: Ensuring dotfiles config file exists
-  file:
-    path: "{{ linux_user_home }}/.config/dotfiles_config"
-    state: touch
-
-- name: Writing dotfiles environment at config file
-  lineinfile:
-    path: "{{ linux_user_home }}/.config/dotfiles_config"
-    regexp: '^ENV='
-    line: "ENV={{ target_environment }}"

@@ -27,7 +27,7 @@ Use me when:
 Before adding a new variable, always check `vars_template.yml` — a variable for what you need may already exist.
 
 This file is the **single source of truth for project-wide variables** and contains:
-- System-level values (e.g., `linux_username`, `linux_user_home`, `target_environment`)
+- System-level values (e.g., `linux_username`, `linux_user_home`)
 - Application-specific values that users might want to customize (e.g., service usernames, GUI credentials)
 
 **Rule:** If a variable represents something a user would reasonably want to configure or change without editing role internals, add it to `vars_template.yml`. This keeps configuration discoverable and easy to adjust.
