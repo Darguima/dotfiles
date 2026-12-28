@@ -1,0 +1,35 @@
+- name: Installing PipeWire and audio drivers
+  pacman:
+    name:
+      - pipewire
+      - wireplumber         # session manager: devices, routing, Bluetooth
+      - pipewire-audio      # ALSA cards + Bluetooth audio
+      - pipewire-pulse      # PulseAudio apps talk to PipeWire
+      - pipewire-alsa       # ALSA apps talk to PipeWire
+      - pipewire-jack       # JACK apps talk to PipeWire
+      - gst-plugin-pipewire # GStreamer apps
+      - rtkit               # realtime priority, fewer audio dropouts
+      - sof-firmware        # Intel SOF sound card firmware
+      - alsa-ucm-conf       # ALSA card profiles (SOF needs them)
+    state: latest
+  become: true
+
+- name: Installing audio control apps
+  pacman:
+    name:
+      - pavucontrol     # GUI volume/device mixer
+      - wiremix         # TUI volume/device mixer
+      - alsa-utils      # alsamixer, low level card debug
+    state: latest
+  become: true
+
+- name: Enabling PipeWire user services
+  systemd:
+    name: "{{ item }}"
+    enabled: yes
+    state: started
+    scope: user
+  loop:
+    - pipewire.socket
+    - pipewire-pulse.socket
+    - wireplumber.service

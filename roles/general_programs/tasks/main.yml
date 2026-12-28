@@ -25,19 +25,7 @@
     state: latest
   become: true
 
-# Video and Sound:
-- name: Installing alsa-utils
-  pacman:
-    name: alsa-utils
-    state: latest
-  become: true
-
-- name: Installing pavucontrol
-  pacman:
-    name: pavucontrol
-    state: latest
-  become: true
-
+# Video and Images:
 - name: Installing mpv
   pacman:
     name: mpv

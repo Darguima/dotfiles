@@ -29,6 +29,13 @@
   tags:
     - network
 
+- name: Audio
+  hosts: all
+  roles:
+    - audio
+  tags:
+    - audio
+
 - name: Graphics
   hosts: all
   roles:
