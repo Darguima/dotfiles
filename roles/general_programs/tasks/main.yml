@@ -232,9 +232,12 @@
     state: latest
   become: true
 
-# - name: Installing Steam
+# - name: Installing Steam and 32-bit graphics drivers
 #   pacman:
-#     name: steam
+#     name:
+#       - steam
+#       - lib32-mesa
+#       - lib32-vulkan-intel
 #     state: latest
 #   become: true
 # 

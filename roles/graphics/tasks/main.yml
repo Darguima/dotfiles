@@ -1,0 +1,33 @@
+- name: Installing Intel GPU drivers
+  pacman:
+    name:
+      - mesa                  # OpenGL / EGL
+      - vulkan-intel          # Vulkan
+      - intel-media-driver    # VA-API hardware video decode/encode (iHD)
+      - vpl-gpu-rt            # QuickSync (oneVPL) for OBS / ffmpeg
+      - intel-compute-runtime # OpenCL / Level Zero
+      - linux-firmware-intel  # DMC, GuC and HuC firmware
+    state: latest
+  become: true
+
+- name: Installing GPU debug tools # Check README.md for usage
+  pacman:
+    name:
+      - intel-gpu-tools # intel_gpu_top
+      - nvtop           # GPU usage per process
+      - libva-utils     # vainfo
+      - mesa-utils      # eglinfo, glxinfo
+      - vulkan-tools    # vulkaninfo, vkcube
+      - clinfo          # OpenCL info
+    state: latest
+  become: true
+
+- name: Enabling HuC firmware loading
+  copy:
+    src: i915.conf
+    dest: /etc/modprobe.d/i915.conf
+  become: true
+
+- name: Regenerating initramfs
+  command: mkinitcpio -P
+  become: true

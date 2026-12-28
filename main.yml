@@ -29,6 +29,13 @@
   tags:
     - network
 
+- name: Graphics
+  hosts: all
+  roles:
+    - graphics
+  tags:
+    - graphics
+
 - name: Z Shell
   hosts: all
   roles:
