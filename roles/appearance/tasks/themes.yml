@@ -16,12 +16,29 @@
     state: latest
   become: true
 
+- name: Installing Bibata cursor theme
+  kewlfft.aur.aur:
+    use: yay
+    name: bibata-cursor-theme-bin
+    state: latest
+  become: true
+  become_user: aur_builder
+
 - name: Getting user UID
   command: id -u
   register: user_uid
 
 - name: Setting GNOME (gsettings) dark mode
   command: gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+  environment:
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ user_uid.stdout }}/bus"
+
+# GTK4 / libadwaita apps read the cursor from gsettings (same as sway and GTK3)
+- name: Setting GNOME (gsettings) cursor theme and size
+  command: gsettings set org.gnome.desktop.interface {{ item }}
+  loop:
+    - cursor-theme 'Bibata-Modern-Classic'
+    - cursor-size 22
   environment:
     DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ user_uid.stdout }}/bus"
 
