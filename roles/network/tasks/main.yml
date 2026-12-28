@@ -17,6 +17,8 @@
     state: latest
   become: true
 
+# ==== Systemd-resolved configuration ====
+
 - name: Ensuring systemd-resolved config directory exists
   file:
     path: /etc/systemd/resolved.conf.d
@@ -44,6 +46,8 @@
     force: true
   become: true
 
+# ==== NetworkManager configuration ====
+
 - name: Making NetworkManager send DNS to systemd-resolved
   copy:
     src: nm_dns.conf
@@ -57,7 +61,7 @@
     enabled: yes
   become: true
 
-# the next roles need internet: wait until DNS answers again
+# === Checking Internet connectivity === 
 - name: Waiting for DNS to work
   command: resolvectl query archlinux.org
   register: dns_check
@@ -65,6 +69,8 @@
   retries: 10
   delay: 3
   changed_when: false
+
+# === Others ===
 
 - name: Configuring FEUP VPN
   import_tasks: vpn_feup.yml
