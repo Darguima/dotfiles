@@ -97,7 +97,7 @@ label:focus {
 #bluetooth,
 #custom-disable-keyboard,
 #idle_inhibitor,
-#pulseaudio,
+#wireplumber,
 #backlight,
 #battery,
 #clock,
@@ -134,7 +134,7 @@ label:focus {
     color: #2d3436;
 }
 
-#pulseaudio:not(.muted) {
+#wireplumber:not(.muted) {
     background-color: rgba(241, 196, 15, 0.5);
 }
 

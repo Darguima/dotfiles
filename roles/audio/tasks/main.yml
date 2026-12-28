@@ -23,13 +23,40 @@
     state: latest
   become: true
 
+- name: Ensuring WirePlumber config directory exists
+  file:
+    path: "{{ linux_user_home }}/.config/wireplumber/wireplumber.conf.d"
+    state: directory
+
+- name: Copying WirePlumber config (settings, device labels, priorities)
+  copy:
+    src: "{{ item }}"
+    dest: "{{ linux_user_home }}/.config/wireplumber/wireplumber.conf.d/{{ item }}"
+  loop:
+    - wireplumber-settings.conf
+    - wireplumber-labels.conf
+    - wireplumber-priorities.conf
+
 - name: Enabling PipeWire user services
   systemd:
     name: "{{ item }}"
     enabled: yes
-    state: started
+    state: restarted
     scope: user
   loop:
     - pipewire.socket
     - pipewire-pulse.socket
     - wireplumber.service
+
+- name: Ensuring ~/.local/bin exists
+  file:
+    path: "{{ linux_user_home }}/.local/bin"
+    state: directory
+    mode: "0755"
+
+# Helper script to output audio to a specific device or type of device
+- name: Copying audio-output script
+  copy:
+    src: audio-output
+    dest: "{{ linux_user_home }}/.local/bin/audio-output"
+    mode: "0755"

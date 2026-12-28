@@ -57,13 +57,6 @@
     src: zzz_exec_sway.zsh
     dest: "{{ linux_user_home }}/.zshrc.d/"
 
-- name: Copying `change_pa_output.sh` script to `/usr/bin/` # needed on keybinds
-  copy:
-    src: change_pa_output.sh
-    dest: /usr/bin/
-    mode: 0755
-  become: true
-
 # Kanshi ======
 - name: Ensuring kanshi config directory exists
   file:

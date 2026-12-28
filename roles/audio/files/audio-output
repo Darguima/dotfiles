@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Pick the default audio output/input.
+#
+#   audio-output speakers     best available speakers
+#   audio-output headphones   best available headphones
+#   audio-output menu         rofi menu, outputs and inputs side by side
+#
+# Order and type come from the WirePlumber rules in wireplumber-priorities.conf
+# (priority.session and user.output-type). Picking a device is remembered like
+# any device picked by hand; "Auto" forgets it (`wpctl clear-default`) and
+# WirePlumber goes back to the priority list.
+
+ROFI_THEME="$HOME/.config/rofi/text-picker.rasi"
+
+# Prints "id<TAB>node.name<TAB>description" of the available nodes of a media class, highest
+# priority first. Same availability check as WirePlumber: skip nodes whose
+# port is "available: no" (e.g. HDMI with no monitor plugged in).
+#   available_nodes <Audio/Sink|Audio/Source> [output type]
+available_nodes() {
+    pw-dump | jq -r --arg class "$1" --arg type "${2:-}" '
+        (map(select(.type == "PipeWire:Interface:Device") | {key: (.id | tostring), value: .info.params})
+            | from_entries) as $devices
+        | def available:
+            .props["card.profile.device"] as $cpd
+            | $devices[.props["device.id"] | tostring] as $params
+            | if $cpd == null or $params == null then true
+              else ([$params.Route[]? | select(.device == $cpd)] | first) as $route
+              | if $route then $route.available != "no"
+                else any($params.EnumRoute[]?; ((.devices // []) | index($cpd)) != null and .available != "no")
+                end
+              end;
+        map(select(.type == "PipeWire:Interface:Node") | {id, props: .info.props})
+        | map(select(.props["media.class"] == $class and ($type == "" or .props["user.output-type"] == $type) and available))
+        | sort_by(.props["priority.session"] // 0 | tonumber) | reverse
+        | .[] | "\(.id)\t\(.props["node.name"])\t\(.props["node.description"] // .props["node.nick"])"
+    '
+}
+
+# Node name stored in the "default" metadata:
+#   default.audio.<sink|source>             current default
+#   default.configured.audio.<sink|source>  picked by hand (empty = Auto)
+default_metadata() {
+    pw-dump | jq -r --arg key "$1" '
+        .[] | select(.type == "PipeWire:Interface:Metadata" and .props["metadata.name"] == "default")
+        | .metadata[] | select(.key == $key) | .value.name // empty
+    '
+}
+
+# best <output type>: switch to the highest priority output of that type
+best() {
+    IFS=$'\t' read -r id _ name < <(available_nodes Audio/Sink "$1" | head -n1)
+    if [[ -z $id ]]; then
+        exit 1
+    fi
+    wpctl set-default "$id"
+}
+
+# column <Audio/Sink|Audio/Source> <clear-default id> <title> <default key>
+# Adds one menu column to the rows/actions arrays of the caller:
+# a title, "Auto" (what the priority list would pick) and the available
+# devices. ✓ (on the left) marks Auto when nothing was picked by hand, else
+# the device in use.
+column() {
+    local class=$1 clear_id=$2 title=$3 key=$4
+    local -n col_rows=$5 col_actions=$6
+    local nodes current configured node id name label auto mark
+    local check="<b>✓</b>  " blank="     "
+
+    mapfile -t nodes < <(available_nodes "$class")
+    current=$(default_metadata "default.audio.$key")
+    configured=$(default_metadata "default.configured.audio.$key")
+
+    col_rows+=("<b>$title</b>")
+    col_actions+=("")
+
+    auto="Auto"
+    [[ ${#nodes[@]} -gt 0 ]] && auto+=" → ${nodes[0]##*$'\t'}"
+    mark=$blank
+    [[ -z $configured ]] && mark=$check
+    col_rows+=("$mark$auto")
+    col_actions+=("clear"$'\t'"$clear_id"$'\t'"$title"$'\t'"Auto (priorities)")
+
+    for node in "${nodes[@]}"; do
+        IFS=$'\t' read -r id name label <<< "$node"
+        col_actions+=("set"$'\t'"$id"$'\t'"$title"$'\t'"$label")
+        mark=$blank
+        [[ -n $configured && $name == "$current" ]] && mark=$check
+        label=${label//&/&amp;}
+        label=${label//</&lt;}
+        col_rows+=("$mark$label")
+    done
+}
+
+# Outputs on the left, inputs on the right
+menu() {
+    local out_rows=() out_actions=() in_rows=() in_actions=()
+    column Audio/Sink 0 Output sink out_rows out_actions
+    column Audio/Source 1 Input source in_rows in_actions
+
+    # rofi fills columns top to bottom: pad both to the same height
+    local lines=$(( ${#out_rows[@]} > ${#in_rows[@]} ? ${#out_rows[@]} : ${#in_rows[@]} ))
+    while (( ${#out_rows[@]} < lines )); do out_rows+=(""); out_actions+=(""); done
+    while (( ${#in_rows[@]} < lines )); do in_rows+=(""); in_actions+=(""); done
+    local actions=("${out_actions[@]}" "${in_actions[@]}")
+
+    local choice
+    choice=$(printf '%s\n' "${out_rows[@]}" "${in_rows[@]}" | rofi -dmenu -markup-rows \
+        -format i -selected-row 1 -theme "$ROFI_THEME" \
+        -theme-str "inputbar { enabled: false; } listview { columns: 2; lines: $lines; flow: vertical; }") || exit 0
+
+    local action arg title text
+    IFS=$'\t' read -r action arg title text <<< "${actions[choice]}"
+    case $action in
+        clear) wpctl clear-default "$arg" ;;
+        set) wpctl set-default "$arg" ;;
+        *) exit 0 ;; # a title or an empty row
+    esac
+}
+
+case $1 in
+    speakers | headphones) best "$1" ;;
+    menu) menu ;;
+    *)
+        echo "Usage: ${0##*/} <speakers|headphones|menu>" >&2
+        exit 1
+        ;;
+esac

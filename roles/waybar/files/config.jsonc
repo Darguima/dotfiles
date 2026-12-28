@@ -18,7 +18,7 @@
         "bluetooth",
         "custom/disable-keyboard",
         "idle_inhibitor",
-        "pulseaudio",
+        "wireplumber",
         "backlight",
         "battery",
         "battery#bat2",
@@ -65,28 +65,16 @@
             "deactivated": ""
         }
     },
-    "pulseaudio": {
+    "wireplumber": {
         // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": "󰝟 {icon} {format_source}",
-        "format-muted": "󰝟 {format_source}",
+        // {node_name} = node.nick: the device icons from wireplumber-labels.conf
+        "format": "{volume}% {node_name} {format_source}",
+        "format-muted": "󰝟 {node_name} {format_source}",
         "format-source": "{volume}% ",
         "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "󰋎",
-            "headset": "󰋎",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                ""
-            ]
-        },
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "on-click": "~/.local/bin/audio-output menu",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     },
     "backlight": {
         // "device": "acpi_video1",
