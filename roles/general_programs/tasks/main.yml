@@ -121,6 +121,12 @@
     state: latest
   become: true
 
+- name: Installing zip
+  pacman:
+    name: zip
+    state: latest
+  become: true
+
 - name: Installing z
   pacman:
     name: z
@@ -188,7 +194,7 @@
 - name: Installing Zotero
   kewlfft.aur.aur:
     use: yay
-    name: zotero-bin
+    name: zotero
     state: latest
   become: True
   become_user: aur_builder
@@ -196,7 +202,7 @@
 - name: Installing MailSpring
   kewlfft.aur.aur:
     use: yay
-    name: mailspring
+    name: mailspring-bin
     state: latest
   become: True
   become_user: aur_builder
@@ -243,6 +249,14 @@
     name: inkscape
     state: latest
   become: true
+
+- name: Installing OrcaSlicer
+  kewlfft.aur.aur:
+    use: yay
+    name: orca-slicer-bin
+    state: latest
+  become: True
+  become_user: aur_builder
 
 - name: Installing Gnome Calculator
   pacman:
