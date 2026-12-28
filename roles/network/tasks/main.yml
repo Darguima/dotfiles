@@ -65,3 +65,6 @@
   retries: 10
   delay: 3
   changed_when: false
+
+- name: Configuring FEUP VPN
+  import_tasks: vpn_feup.yml

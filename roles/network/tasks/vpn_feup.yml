@@ -1,0 +1,18 @@
+# Temporary: FEUP / U.Porto VPN (GlobalProtect)
+- name: Installing GlobalProtect OpenConnect
+  pacman:
+    name: globalprotect-openconnect
+    state: latest
+  become: true
+
+- name: Ensuring ~/.local/bin exists
+  file:
+    path: "{{ linux_user_home }}/.local/bin"
+    state: directory
+    mode: "0755"
+
+- name: Copying vpn-feup script
+  copy:
+    src: vpn-feup
+    dest: "{{ linux_user_home }}/.local/bin/vpn-feup"
+    mode: "0755"
