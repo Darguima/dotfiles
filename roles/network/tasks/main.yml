@@ -1,0 +1,67 @@
+- name: Installing NetworkManager and systemd-resolvconf
+  pacman:
+    name:
+      - networkmanager
+      - systemd-resolvconf
+      - net-tools
+      - bind
+    state: latest
+  become: true
+
+- name: Installing VPNs
+  pacman:
+    name:
+      - openvpn
+      - wireguard-tools
+      - proton-vpn-gtk-app
+    state: latest
+  become: true
+
+- name: Ensuring systemd-resolved config directory exists
+  file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+  become: true
+
+- name: Copying systemd-resolved DNS config
+  copy:
+    src: systemd-resolved.conf
+    dest: /etc/systemd/resolved.conf.d/dns.conf
+  become: true
+
+- name: Enabling and restarting systemd-resolved
+  systemd:
+    name: systemd-resolved
+    state: restarted
+    enabled: yes
+  become: true
+
+- name: Linking /etc/resolv.conf to the systemd-resolved stub
+  file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+    force: true
+  become: true
+
+- name: Making NetworkManager send DNS to systemd-resolved
+  copy:
+    src: nm_dns.conf
+    dest: /etc/NetworkManager/conf.d/dns.conf
+  become: true
+
+- name: Enabling and restarting NetworkManager
+  systemd:
+    name: NetworkManager
+    state: restarted
+    enabled: yes
+  become: true
+
+# the next roles need internet: wait until DNS answers again
+- name: Waiting for DNS to work
+  command: resolvectl query archlinux.org
+  register: dns_check
+  until: dns_check.rc == 0
+  retries: 10
+  delay: 3
+  changed_when: false

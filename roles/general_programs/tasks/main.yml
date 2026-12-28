@@ -17,12 +17,6 @@
     state: latest
   become: true
 
-- name: Installing NetworkManager
-  pacman:
-    name: networkmanager
-    state: latest
-  become: true
-
 # Drivers and stuff like that
 
 - name: Installing android-file-transfer
@@ -57,32 +51,6 @@
   become: true
 
 # Internet
-- name: Installing net-tools
-  pacman:
-    name: net-tools
-    state: latest
-  become: True
-
-- name: Installing OpenVPN
-  pacman:
-    name: openvpn
-    state: latest
-  become: true
-
-- name: Installing Wireguard and dependecy openresolv
-  pacman:
-    name:
-      - wireguard-tools
-      - openresolv
-    state: latest
-  become: true
-
-- name: Installing Proton VPN GTK App
-  pacman:
-    name: proton-vpn-gtk-app
-    state: latest
-  become: true
-
 - name: Installing qBittorrent
   pacman:
     name: qbittorrent
