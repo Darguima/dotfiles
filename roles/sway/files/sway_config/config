@@ -34,14 +34,13 @@ exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec_always systemctl restart kanshi.service --user
 
 exec nm-applet
-exec kdeconnect-indicator
-exec syncthingtray --wait
+exec_always kdeconnect-indicator
+exec_always syncthingtray --wait --replace
 exec slack -u
 exec mailspring --background
 exec penguin-mail --background
+exec_always claude-desktop --startup
 
-exec swaync
+exec_always swaync
 
 exec wl-paste -t text --watch clipman store --max-items=50
-
-exec_always chatgpt --ozone-platform=wayland --disable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan

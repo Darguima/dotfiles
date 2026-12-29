@@ -15,6 +15,9 @@
     bindsym $mod+w exec $web_browser
     bindsym $mod+f exec $file_manager
     bindsym $mod+r exec $run_menu
+    
+    bindsym $mod+c exec claude-desktop 
+    bindsym Alt+Space exec claude-desktop --toggle
 
     bindsym $mod+b exec foot --app-id=bluetui --title=Bluetooth -W 100x30 bluetui
     bindsym $mod+Shift+b exec rofi-rbw --selector-args="--insensitive" --selector-args="-theme $HOME/.config/rofi/text-picker.rasi"
