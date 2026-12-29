@@ -176,7 +176,7 @@
   tags:
     - keyring
 
-- name: rclone (Google Drive)
+- name: rclone (mount cloud storages)
   hosts: all
   roles:
     - rclone

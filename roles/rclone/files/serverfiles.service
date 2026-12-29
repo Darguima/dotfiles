@@ -1,0 +1,33 @@
+[Unit]
+Description=Mount Server Files - SFTPGo WebDAV (rclone)
+After=network-online.target
+
+[Service]
+Type=simple
+
+# Full VFS cache so files can be edited in place, capped at 5G of disk.
+# WebDAV has no change notifications, so the directory cache is kept short
+# to see changes made on the server quickly.
+ExecStart=/usr/bin/rclone mount server: %h/ServerFiles \
+  --vfs-cache-mode full \
+  --vfs-cache-max-size 5G \
+  --vfs-cache-max-age 24h \
+  --vfs-cache-min-free-space 10G \
+  --vfs-write-back 5s \
+  --vfs-fast-fingerprint \
+  --dir-cache-time 1m \
+  --attr-timeout 1s \
+  --buffer-size 32M \
+  --vfs-read-chunk-size 32M \
+  --vfs-read-chunk-size-limit 512M \
+  --transfers 4 \
+  --checkers 8 \
+  --rc \
+  --rc-addr=localhost:5573 \
+  --log-level INFO \
+  --log-file %h/.cache/rclone/rclone-serverfiles.log
+ExecStop=/bin/fusermount -u %h/ServerFiles
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -5,22 +5,46 @@
     state: latest
   become: true
 
+# rclone doesn't create the log file folder
+- name: Ensuring rclone log folder exists
+  file:
+    path: "{{ linux_user_home }}/.cache/rclone"
+    state: directory
+
 # Then you should configure mannually rclone
+
+# Google Drive (mounted at ~/GoogleDrive)
 #   1. Run `rclone config`
 #   2. Create the driver `gdrive` as a Google Drive Remote (22)
 #   3. Set up OAuth2 account from GCP (https://console.cloud.google.com/welcome - dariosguima account - rclone project - Google Drive API)
 #   4. Give Full access all files, excluding Application Data Folder. (1)
 #   5. Login (Enter)
+#   6. Enable the service: `systemctl --user enable --now gdrive.service`
 
-- name: Ensuring Google Drive folder exists
+# Server WebDAV - SFTPGo (mounted at ~/ServerFiles)
+#   1. Run `rclone config`
+#   2. Create the driver `server` as a WebDAV Remote (64)
+#   3. URL: `http://server:10080`
+#   4. Vendor: Other site/service or software
+#   5. User and password of the SFTPGo account (rclone stores the password obscured)
+#   6. Leave the bearer token empty and skip the advanced config
+#   7. Enable the service: `systemctl --user enable --now serverfiles.service`
+
+- name: Ensuring mount folders exist
   file:
-    path: "{{ linux_user_home }}/GoogleDrive"
+    path: "{{ linux_user_home }}/{{ item }}"
     state: directory
+  loop:
+    - GoogleDrive
+    - ServerFiles
 
-- name: Copying rclone gdrive service file
+- name: Copying rclone mount service files
   copy:
-    src: gdrive.service
-    dest: "{{ linux_user_home }}/.config/systemd/user/gdrive.service"
+    src: "{{ item }}"
+    dest: "{{ linux_user_home }}/.config/systemd/user/{{ item }}"
+  loop:
+    - gdrive.service
+    - serverfiles.service
 
 - name: Reloading systemd daemon
   systemd:
