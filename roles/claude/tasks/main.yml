@@ -1,0 +1,10 @@
+- name: Installing claude
+  kewlfft.aur.aur:
+   use: yay
+   name:
+    - claude-desktop-extra
+    - claude-code
+   state: latest
+  become: True
+  become_user: aur_builder
+  

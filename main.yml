@@ -148,6 +148,13 @@
   tags:
     - opencode
 
+- name: Claude
+  hosts: all
+  roles:
+    - claude
+  tags:
+    - claude
+
 - name: Syncthing
   hosts: all
   roles:
