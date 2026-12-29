@@ -1,7 +1,16 @@
----
-private_address: 127.0.0.1:8384
-public_address: 0.0.0.0:8384
-listen_address: tcp://0.0.0.0:22000
+syncthing_config: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
 
-local_announce: true
-global_announce: true
+# Only accept connections coming from the tailnet
+syncthing_allowed_networks:
+  - 100.64.0.0/10
+  - fd7a:115c:a1e0::/48
+
+# Settings of every new device: try all tailnet devices by MagicDNS name, and only accept the tailnet
+syncthing_default_device_children: >-
+  {{
+    tailnet.devices.keys()
+      | map('regex_replace', '^(.*)$', 'tcp://\1.' ~ tailnet.domain ~ ':22000')
+      | map('community.general.dict_kv', 'address') | list
+    + syncthing_allowed_networks
+      | map('community.general.dict_kv', 'allowedNetwork') | list
+  }}

@@ -7,89 +7,63 @@
 - name: Enabling and Starting service
   systemd:
     name: "syncthing"
-    state: restarted
+    state: started
     enabled: yes
     scope: "user"
 
-# From https://github.com/eddyhub/ansible-syncthing/blob/master/tasks/main.yml
+# ==== Configuring Syncthing ====
 
-- name: Waiting for config file (toke some time)
-  wait_for: path="{{ linux_user_home }}/.local/state/syncthing/config.xml"
+- name: Getting tailnet info
+  tailscale_info:
+  register: tailnet
 
-- name: Setting private WebInterface address
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/gui/address
-    value: "{{ private_address }}"
+- name: Waiting for Syncthing to generate its configuration
+  wait_for:
+    path: "{{ syncthing_config }}"
 
-- name: Setting listen address
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/options/listenAddress
-    value: "{{ listen_address }}"
-
-- name: Setting localAnnounceEnabled
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/options/localAnnounceEnabled
-    value: "{{ local_announce | lower }}"
-
-- name: Setting globalAnnounceEnabled
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/options/globalAnnounceEnabled
-    value: "{{ global_announce | lower }}"
-
-- name: Setting login user
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/gui/user
-    value: "{{ syncthing_gui_user }}"
-  when: syncthing_gui_user is defined
-
-- name: Setting login password
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/gui/password
-    value: "{{ syncthing_gui_password }}"
-  when: syncthing_gui_password is defined
-
-- name: Deleting Default Folder
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/folder[@id="default"]
-    state: absent
-
-- name: Changing folder defaults update order
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/defaults/folder/order
-    value: smallestFirst
-
-- name: Removing all devices defaults addresses
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/defaults/device/address
-    state: absent
-
-- name: Adding devices defaults addresses
-  xml:
-    path: "{{ linux_user_home }}/.local/state/syncthing/config.xml"
-    xpath: /configuration/defaults/device
-    add_children:
-      - address: tcp://192.168.1.70:22000
-      - address: tcp://192.168.1.71:22000
-      - address: tcp://192.168.1.72:22000
-      - address: tcp://192.168.1.73:22000
-      - address: tcp://192.168.1.74:22000
-      - address: tcp://192.168.1.75:22000
-#       - address: tcp://darguima.com:22000 # I didn't add the new one because it requires expose the IP and isn't needed due dynamic
-      - address: dynamic
-
-- name: Restarting service
+# Syncthing rewrites config.xml while running
+- name: Stopping the service to edit its configuration
   systemd:
     name: "syncthing"
-    state: restarted
+    state: stopped
+    scope: "user"
+
+- name: Setting Syncthing options
+  xml:
+    path: "{{ syncthing_config }}"
+    xpath: "{{ item.xpath }}"
+    attribute: "{{ item.attribute | default(omit) }}"
+    value: "{{ item.value | default(omit) }}"
+    state: "{{ item.state | default(omit) }}"
+    add_children: "{{ item.add_children | default(omit) }}"
+  loop:
+    - xpath: /configuration/folder[@id="default"]
+      state: absent
+    - xpath: /configuration/defaults/folder/order
+      value: smallestFirst
+    # Only reachable through the tailnet: no relays, discovery or UPnP
+    - xpath: /configuration/options/listenAddress
+      value: tcp://:22000
+    - xpath: /configuration/options/globalAnnounceEnabled
+      value: "false"
+    - xpath: /configuration/options/localAnnounceEnabled
+      value: "false"
+    - xpath: /configuration/options/relaysEnabled
+      value: "false"
+    - xpath: /configuration/options/natEnabled
+      value: "false"
+    # Delete address and allowedNetwork from default device, and then re-add them with the new values
+    - xpath: /configuration/defaults/device/address
+      state: absent
+    - xpath: /configuration/defaults/device/allowedNetwork
+      state: absent
+    - xpath: /configuration/defaults/device
+      add_children: "{{ syncthing_default_device_children }}"
+
+- name: Starting the service
+  systemd:
+    name: "syncthing"
+    state: started
     scope: "user"
 
 - name: Installing Syncthing Tray
