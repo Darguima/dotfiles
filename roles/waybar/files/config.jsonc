@@ -18,7 +18,8 @@
         "bluetooth",
         "custom/disable-keyboard",
         "idle_inhibitor",
-        "wireplumber",
+        "wireplumber#sink",
+        "wireplumber#source",
         "backlight",
         "battery",
         "battery#bat2",
@@ -65,16 +66,20 @@
             "deactivated": ""
         }
     },
-    "wireplumber": {
-        // "scroll-step": 1, // %, can be a float
-        // {node_name} = node.nick: the device icons from wireplumber-labels.conf
-        "format": "{volume}% {node_name} {format_source}",
-        "format-muted": "󰝟 {node_name} {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
-        "on-click": "~/.local/bin/audio-output menu",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    // {node_name} = node.nick: the device icons from wireplumber-labels.conf
+    "wireplumber#sink": {
+        "node-type": "Audio/Sink",
+        "format": "{volume}% {node_name}",
+        "format-muted": "󰝟 {node_name}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "~/.local/bin/audio-output menu"
+    },
+    "wireplumber#source": {
+        "node-type": "Audio/Source",
+        "format": "{volume}% {node_name}",
+        "format-muted": "󰍭 {node_name}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click-right": "~/.local/bin/audio-output menu"
     },
     "backlight": {
         // "device": "acpi_video1",
