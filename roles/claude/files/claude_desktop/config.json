@@ -1,0 +1,10 @@
+{
+  "preferences": {
+    "epitaxyPrefs": {
+      "customShortcuts": {
+        "toggle_sidebar": "alt+cmd+s",
+        "cai_rosy_feather_toggle": "alt+shift+cmd+s"
+      }
+    }
+  }
+}

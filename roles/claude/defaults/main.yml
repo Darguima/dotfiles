@@ -1,0 +1,3 @@
+claude_desktop_config_path: "{{ linux_user_home }}/.config/Claude/claude_desktop_config.json"
+# pgrep -f pattern used to tell if Claude Desktop is running
+claude_desktop_process: "^/usr/lib/claude-desktop/claude"

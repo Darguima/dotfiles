@@ -8,3 +8,74 @@
   become: True
   become_user: aur_builder
   
+# Claude Desktop writes its own state to this file too, so only the paths in
+# files/claude_desktop/managed_paths.json are replaced; the rest is kept.
+- name: Checking Claude Desktop config exists
+  stat:
+    path: "{{ claude_desktop_config_path }}"
+  register: claude_desktop_config_stat
+
+- name: Skipping Claude Desktop settings (config not created yet)
+  debug:
+    msg: "{{ claude_desktop_config_path }} does not exist. Open Claude Desktop once, close it, and run this role again."
+  when: not claude_desktop_config_stat.stat.exists
+
+- name: Applying Claude Desktop settings
+  when: claude_desktop_config_stat.stat.exists
+  block:
+    - name: Reading current Claude Desktop config
+      slurp:
+        src: "{{ claude_desktop_config_path }}"
+      register: claude_desktop_config_current
+
+    # Each managed path is replaced as a whole; a path missing from the
+    # dotfiles is deleted from the app config.
+    - name: Building Claude Desktop config with the dotfiles settings
+      command:
+        argv:
+          - jq
+          - --argjson
+          - paths
+          - "{{ lookup('file', 'claude_desktop/managed_paths.json') }}"
+          - --argjson
+          - managed
+          - "{{ lookup('file', 'claude_desktop/config.json') }}"
+          - >-
+            reduce $paths[] as $p (.;
+              ($managed | getpath($p)) as $v
+              | if $v == null then delpaths([$p]) else setpath($p; $v) end)
+          - "{{ claude_desktop_config_path }}"
+      register: claude_desktop_config_new
+      changed_when: false
+      check_mode: false
+
+    - name: Comparing Claude Desktop config
+      set_fact:
+        claude_desktop_config_differs: >-
+          {{ (claude_desktop_config_current.content | b64decode | from_json)
+             != (claude_desktop_config_new.stdout | from_json) }}
+
+    - name: Checking Claude Desktop is closed
+      command: pgrep -f '{{ claude_desktop_process }}'
+      register: claude_desktop_running
+      failed_when: false
+      changed_when: false
+      check_mode: false
+      when: claude_desktop_config_differs
+
+    - name: Failing because Claude Desktop is open
+      fail:
+        msg: >-
+          Claude Desktop is running and would overwrite its settings when it
+          saves. Close it (tray icon > Quit) and run this role again.
+      when:
+        - claude_desktop_config_differs
+        - claude_desktop_running.rc == 0
+
+    - name: Writing Claude Desktop config
+      copy:
+        content: "{{ claude_desktop_config_new.stdout }}\n"
+        dest: "{{ claude_desktop_config_path }}"
+        mode: "0600"
+        backup: true
+      when: claude_desktop_config_differs
